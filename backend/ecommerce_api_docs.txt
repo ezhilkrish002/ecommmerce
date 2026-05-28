@@ -1,0 +1,158 @@
+ECOMMERCE BACKEND API DOCUMENTATION
+
+Base URL http://localhost:5000/api
+
+API ENDPOINTS OVERVIEW
+
+Method Endpoint Description GET /products Get all products GET
+/products/:id Get single product POST /orders Create a new order
+
+  -----------------
+  1. PRODUCTS API
+  -----------------
+
+1.  Get All Products
+
+Endpoint: GET /products
+
+Example Request: GET http://localhost:5000/api/products
+
+Example Response:
+
+[ { “_id”: “665c2a0a9c1e4f6c12345678”, “title”: “Fjallraven Backpack”,
+“price”: 109.95, “description”: “Perfect backpack for everyday use”,
+“category”: “men’s clothing”, “image”:
+“https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png”, “stock”:
+10, “rating”: { “rate”: 4.2, “count”: 120 } }]
+
+2.  Get Single Product
+
+Endpoint: GET /products/:id
+
+Example Request: GET
+http://localhost:5000/api/products/665c2a0a9c1e4f6c12345678
+
+Example Response:
+
+{ “_id”: “665c2a0a9c1e4f6c12345678”, “title”: “Fjallraven Backpack”,
+“price”: 109.95, “description”: “Perfect backpack for everyday use”,
+“category”: “men’s clothing”, “image”:
+“https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png”, “stock”:
+10, “rating”: { “rate”: 4.2, “count”: 120 } }
+
+  ---------------
+  2. ORDERS API
+  ---------------
+
+Create Order
+
+Endpoint: POST /orders
+
+Example Request: POST http://localhost:5000/api/orders
+
+Headers: Content-Type: application/json
+
+Request Body:
+
+{ “items”: [ { “productId”: “665c2a0a9c1e4f6c12345678”, “quantity”: 2 },
+{ “productId”: “665c2a0a9c1e4f6c12345679”, “quantity”: 1 } ] }
+
+Example Response:
+
+{ “_id”: “665c8c1c9c1e4f6c77777777”, “items”: [ { “productId”:
+“665c2a0a9c1e4f6c12345678”, “quantity”: 2 }, { “productId”:
+“665c2a0a9c1e4f6c12345679”, “quantity”: 1 } ], “totalAmount”: 249.89,
+“createdAt”: “2026-03-15T15:30:00.000Z”, “updatedAt”:
+“2026-03-15T15:30:00.000Z” }
+
+  -----------------
+  ERROR RESPONSES
+  -----------------
+
+Product Not Found
+
+{ “message”: “Product not found” }
+
+Server Error
+
+{ “message”: “Internal Server Error” }
+
+  --------------------
+  DATABASE STRUCTURE
+  --------------------
+
+Database: ecommerce
+
+Collections: products orders
+
+  -------------------
+  PROJECT STRUCTURE
+  -------------------
+
+backend │ ├── config │ └── db.js │ ├── controllers │ ├──
+productController.js │ └── orderController.js │ ├── models │ ├──
+Product.js │ └── Order.js │ ├── routes │ ├── productRoutes.js │ └──
+orderRoutes.js │ ├── data │ └── products.js │ ├── server.js └──
+package.json
+
+  --------------------
+  RUNNING THE SERVER
+  --------------------
+
+1.  Install dependencies npm install
+
+2.  Start server node server.js
+
+Server URL http://localhost:5000
+
+TESTING TOOLS
+
+You can test the API using: - Postman - Thunder Client (VS Code
+Extension) - Browser (GET APIs only)
+=======================================================
+register
+POST
+http://localhost:5000/api/auth/register
+{
+  "name": "Krish",
+  "email": "krish@gmail.com",
+  "password": "123456"
+}
+
+Expected Response
+{
+  "_id": "65xxxxxxx",
+  "email": "krish@gmail.com",
+  "token": "eyJhbGciOiJIUzI1NiIs..."
+}
+=================================================
+
+login
+POST
+http://localhost:5000/api/auth/login
+Body (JSON):
+{
+  "email": "krish@gmail.com",
+  "password": "123456"
+}
+✅ Expected Response
+{
+  "_id": "65xxxxxxx",
+  "email": "krish@gmail.com",
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "isAdmin": false
+}
+
+
+
+
+
+GET    /api/admin/products
+POST   /api/admin/products
+PUT    /api/admin/products/:id
+DELETE /api/admin/products/:id
+
+
+
+
+

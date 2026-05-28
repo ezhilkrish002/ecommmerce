@@ -1,0 +1,51 @@
+npm install firebase
+```
+
+---
+
+### Step 2 — Create a Firebase Project
+
+1. Go to **[console.firebase.google.com](https://console.firebase.google.com)**
+2. Click **"Add project"** → give it a name (e.g. `krish-shop`)
+3. Disable Google Analytics (optional) → click **Create project**
+
+---
+
+### Step 3 — Register your Web App
+
+1. In the Firebase Console, click the **`</>`** (Web) icon
+2. Give your app a nickname (e.g. `krish-web`) → click **Register app**
+3. You'll see a `firebaseConfig` object — **copy it**
+4. Paste it into `src/firebase.js` replacing the placeholder values
+
+---
+
+### Step 4 — Enable Authentication Methods
+
+1. In Firebase Console → left sidebar → **Authentication**
+2. Click **"Get started"**
+3. Go to **Sign-in method** tab
+4. Enable **Email/Password** → click Save
+5. Enable **Google** → set your project's support email → click Save
+
+---
+
+### Step 5 — Add your domain to Authorized Domains
+
+1. Still in **Authentication → Settings → Authorized domains**
+2. `localhost` is already there (for development ✅)
+3. When you deploy, add your production domain here
+
+---
+
+### Step 6 — Place your files
+```
+src/
+├── firebase.js          ← paste here
+├── features/
+│   └── auth/
+│       └── authSlice.js ← replace existing
+├── components/
+│   └── Header.jsx       ← replace existing
+└── pages/
+    └── AuthPage.jsx     ← replace existing
